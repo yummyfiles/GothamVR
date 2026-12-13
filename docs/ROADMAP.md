@@ -1,89 +1,89 @@
-# Development Roadmap
+# Roadmap
 
-**Current phase: Pre-production**
+The end goal is a full open-world VR superhero game. But we're obviously not starting by building an entire city. We'll work on smaller parts, make sure they actually work, and build from there.
 
-The destination is a large open-world VR game, but development should proceed through small, testable milestones. The full city is the long-term goal—not the first milestone.
+**Current status: Pre-production**
 
-## Phase 0 — Project foundation
+## Phase 0 — Getting things ready
 
-- [x] Create the GitHub repository.
-- [x] Establish the project vision and initial documentation.
-- [ ] Decide whether the final setting uses licensed Batman/DC IP or becomes an original superhero world.
-- [ ] Confirm engine and minimum target hardware.
-- [ ] Define comfort, accessibility, and performance requirements.
-- [ ] Create a first technical prototype when suitable development hardware is available.
+- [x] Create the GitHub repo.
+- [x] Write down the basic idea and project docs.
+- [ ] Figure out whether this stays a Batman fan project or becomes an original superhero game.
+- [ ] Pick the engine and minimum hardware targets.
+- [ ] Work out the basic VR comfort and performance requirements.
+- [ ] Start the first prototype when the right development PC is available.
 
-## Phase 1 — VR interaction prototype
+## Phase 1 — Get VR working
 
-- [ ] Configure the chosen engine and OpenXR.
-- [ ] Verify headset input and tracked controllers.
-- [ ] Implement comfortable locomotion and turning options.
-- [ ] Prototype hand interactions and object handling.
-- [ ] Build a small test room.
-- [ ] Test on standalone VR and PCVR hardware.
+- [ ] Set up the engine and OpenXR.
+- [ ] Get headset tracking and controller input working.
+- [ ] Add smooth and snap turning options.
+- [ ] Test picking up and interacting with objects.
+- [ ] Make a small test room.
+- [ ] Test on standalone VR and PCVR.
 
-**Exit criteria:** A stable, comfortable VR test scene that runs on both target classes.
+**Goal:** A basic VR scene that runs properly and feels comfortable on both types of hardware.
 
-## Phase 2 — Player and core interaction
+## Phase 2 — Player and interactions
 
-- [ ] First-person body and hand representation.
-- [ ] Gadget selection and interaction framework.
-- [ ] Basic climbing and ledge interaction experiments.
-- [ ] Interaction feedback: sound, haptics, animation, and visual cues.
-- [ ] Accessibility and comfort settings.
+- [ ] First-person body and hands.
+- [ ] Gadget selection system.
+- [ ] Basic climbing and ledge interactions.
+- [ ] Haptics, sounds, animations, and other interaction feedback.
+- [ ] Comfort and accessibility settings.
 
-## Phase 3 — Traversal prototype
+## Phase 3 — Traversal
 
-- [ ] Grapple-inspired traversal prototype.
-- [ ] Gliding prototype with configurable comfort options.
-- [ ] Rooftop navigation and landing.
-- [ ] Fall recovery and safe boundary handling.
+- [ ] Grapple-style movement prototype.
+- [ ] Gliding prototype.
+- [ ] Rooftops, landing, and getting around the environment.
+- [ ] Different comfort options for movement.
 
-## Phase 4 — Gameplay systems
+## Phase 4 — Actual gameplay
 
-- [ ] Investigation and evidence interaction.
+- [ ] Investigation and evidence gathering.
 - [ ] Stealth and enemy awareness.
-- [ ] VR-friendly combat prototype.
-- [ ] Gadget and tool framework.
-- [ ] Mission and objective systems.
+- [ ] VR combat prototype.
+- [ ] Gadgets and tools.
+- [ ] Missions and objectives.
 
-## Phase 5 — City technology
+## Phase 5 — Building the city
 
-- [ ] World streaming and district boundaries.
-- [ ] Modular environment kit.
-- [ ] Lighting and weather systems.
-- [ ] Pedestrian and traffic simulation budgets.
-- [ ] Interior loading and persistence strategy.
+- [ ] Figure out how the world will load in sections.
+- [ ] Make modular buildings and environment pieces.
+- [ ] Lighting, weather, and atmosphere.
+- [ ] Work out how pedestrians and traffic will run without destroying performance.
+- [ ] Loading interiors and keeping track of world state.
 
-## Phase 6 — Vertical slice
+## Phase 6 — First proper slice of the game
 
-Build one polished, compact district containing:
+Build one small but polished part of the city with:
 
-- A rooftop starting point.
+- A rooftop starting area.
 - A short traversal route.
 - One investigation.
 - One stealth encounter.
 - A small interior.
-- A complete objective loop.
+- A complete mission or objective.
 
-The vertical slice must meet agreed performance targets on both standalone and PCVR hardware before city production expands.
+This is where we prove the main gameplay works before trying to make the whole city.
 
-## Phase 7 — Full production
+## Phase 7 — Expanding the game
 
-- Expand districts and interiors.
+- Add more districts and interiors.
 - Add story missions and side activities.
-- Add vehicles if the design and performance budgets support them.
+- Add vehicles if they make sense and can run well.
 - Add progression, customization, and collectibles.
-- Expand audio, animation, and environmental storytelling.
+- Improve audio, animation, and environmental details.
 
-## Phase 8 — Optimization and release preparation
+## Phase 8 — Optimization and release prep
 
-- Profile CPU, GPU, memory, and frame timing.
-- Optimize separately for standalone and PCVR.
-- Complete accessibility and comfort testing.
-- Add settings, save handling, and input remapping.
-- Run closed testing before any public release.
+- Check CPU, GPU, memory, and frame timing.
+- Optimize standalone and PCVR separately where needed.
+- Test comfort and accessibility options.
+- Add settings, saves, and input remapping.
+- Get people testing it before any public release.
 
-## Scope rule
+## One thing to keep in mind
 
-Do not build a huge city before traversal, interaction, and streaming have been proven. A small polished district is more useful than a large unfinished map.
+A huge empty map isn't the goal. I'd rather have one really good district than a massive city with nothing interesting to do. Get the important mechanics working first, then expand.
