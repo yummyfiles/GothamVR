@@ -1,47 +1,49 @@
 # GothamVR
 
-An ambitious VR game-development project exploring a fully explorable, rain-soaked superhero city.
+So, the idea is pretty simple: what if we made a full open-world superhero game in VR?
 
-The creative reference is the atmosphere, traversal, detective gameplay, gadgets, and open-world structure of Batman: Arkham Knight, reimagined around first-person VR immersion.
+Think rooftop traversal, gliding, gadgets, detective-style investigation, stealth, combat, vehicles, and a city you can actually explore. The main inspiration right now is the atmosphere and gameplay of Batman: Arkham Knight, but built around being inside the game instead of watching it on a screen.
 
-> **Project status:** Pre-production. No playable game build exists yet.
+**Status:** Pre-production. There isn't a playable build yet. Right now this repo is where the planning and development notes live.
 
-## Vision
+## What we're aiming for
 
-Build a substantial open-world VR experience for:
+- Standalone VR
+- PCVR
+- First-person VR gameplay
+- A full open-world city (eventually)
+- Rooftop traversal, gliding, gadgets, investigation, stealth, combat, and more
 
-- **Standalone VR** — with performance and memory budgets designed for standalone hardware.
-- **PCVR** — with higher visual quality and scalable settings.
+I want both standalone and PCVR to be proper versions of the game, not one platform getting ignored. Obviously, that means performance is going to be a big part of development.
 
-The long-term vision includes rooftop traversal, gliding, investigation, stealth, VR combat, gadgets, vehicles, missions, and a detailed city to explore.
+## A few things I want to stick to
 
-## Principles
+- Completely free. No ads, subscriptions, or paid gameplay content.
+- VR interactions should actually feel like you're doing things, not just pressing buttons.
+- Comfort settings matter. Not everyone can handle the same movement options.
+- Build things properly before making the project bigger.
+- Don't make a massive empty city just to say it's open world. The gameplay needs to be worth exploring.
 
-- Free to play: no ads, subscriptions, or paid gameplay content.
-- Immersion-first VR interactions, with comfort and accessibility options.
-- Standalone and PCVR treated as first-class targets.
-- Performance, readability, and maintainable systems matter.
-- Build incrementally: prove core mechanics before expanding the world.
+## Where things are at
 
-## Project status
+This is still early planning. Unity, URP, OpenXR, and the other tools mentioned in the docs are ideas for now, not final decisions. I still need to test things before locking in the tech stack.
 
-This repository currently contains planning and design documentation. Engine selection, final art direction, combat design, and world scope are still subject to decisions and technical prototypes.
+Check out the docs:
 
-See:
 - [Roadmap](docs/ROADMAP.md)
 - [Technical overview](docs/TECHNICAL_OVERVIEW.md)
 - [Project decisions](docs/DECISIONS.md)
 
-## Important IP note
+## About the Batman inspiration
 
-This is an independent, unofficial fan-concept project and is not affiliated with or endorsed by DC, Warner Bros., or the creators of the Arkham games. Batman, Gotham, and related characters, names, designs, stories, and trademarks belong to their respective rights holders.
+This is an unofficial fan concept. It isn't affiliated with or endorsed by DC, Warner Bros., or the developers of the Arkham games.
 
-This repository does not include proprietary game assets or claim permission to use those intellectual properties. Any public release using protected Batman/DC intellectual property would require appropriate authorization. The project may instead evolve into an original superhero setting.
+Batman, Gotham, and all related characters, names, designs, stories, and trademarks belong to their respective owners. I'm not uploading ripped game assets or claiming I have permission to use any of it. A public release using Batman/DC's protected IP would need the proper authorization. If that isn't possible, the project could become its own original superhero universe instead.
 
-## Contributions
+## Contributing
 
-Early contributions should focus on discussion, research, documentation, and small prototypes. Please open an issue before starting substantial work so project direction stays coordinated.
+For now, feedback, ideas, research, and documentation are welcome. If you want to work on something big, open an issue first so we can figure out how it fits into the project.
 
 ## License
 
-No software or content license has been selected yet. Until one is added, do not assume this repository's contents are licensed for reuse.
+No license has been picked yet, so don't assume you can reuse the code or other content in this repository.
