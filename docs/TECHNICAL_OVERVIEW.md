@@ -1,72 +1,74 @@
 # Technical Overview
 
-This document records the current technical direction. Choices marked **proposed** are not final until tested on target hardware.
+This is where I'll keep track of the tech we're considering and how the game could be put together. Nothing marked as proposed is final until it's been tested.
 
-## Target platforms
+## Platforms
 
 ### Standalone VR
 
-Primary constraints:
+Standalone headsets have much less hardware to work with than a gaming PC, so we need to be careful with:
 
-- Tight CPU and GPU frame budgets.
-- Limited memory and storage bandwidth.
-- Efficient materials, lighting, and draw calls.
-- World streaming and level-of-detail systems.
-- Conservative physics, animation, and AI budgets.
+- CPU and GPU usage.
+- Memory and storage.
+- Lighting, materials, and draw calls.
+- How much of the city is loaded at once.
+- Physics, animations, and AI running in the background.
 
 ### PCVR
 
-PCVR should share core gameplay systems while supporting scalable rendering quality, higher-resolution assets, richer lighting, and optional visual effects.
+PCVR should use the same core gameplay systems, but it can have higher graphics settings, better-looking assets, more detailed lighting, and extra effects when the user's PC can handle them.
 
-## Proposed technology
+## Tech we're considering
 
-| Area | Proposed choice | Status |
+| Area | Current idea | Status |
 |---|---|---|
-| Engine | Unity | Not confirmed |
+| Engine | Unity | Not decided yet |
 | Rendering | Universal Render Pipeline | Proposed |
-| XR runtime | OpenXR | Proposed |
-| Interaction | XR Interaction Toolkit or a custom layer | To evaluate |
-| Language | C# if Unity is selected | Conditional |
-| 3D creation | Blender | Proposed |
-| Version control | Git + GitHub | Selected |
+| VR support | OpenXR | Proposed |
+| Interactions | XR Interaction Toolkit or custom system | Need to test |
+| Programming | C# if we go with Unity | Depends on engine |
+| 3D modeling | Blender | Proposed |
+| Version control | Git + GitHub | Using |
 
-The final stack must be validated against current headset support and the project's performance requirements before implementation.
+I don't want to lock in an engine just because it sounds good. It needs to work for the platforms we're targeting.
 
-## Architecture principles
+## How I'd like the project structured
 
-1. **Shared gameplay, separate quality profiles.** Avoid maintaining two unrelated games for standalone and PCVR.
-2. **Input abstraction.** Gameplay systems should not depend directly on one controller model.
-3. **Comfort is configurable.** Support smooth and snap turning, adjustable locomotion, seated/standing play, and comfort aids.
-4. **Data-driven content.** Keep gadgets, interactions, missions, and tuning values configurable where practical.
-5. **Profile early.** Test performance on actual target hardware; editor performance is not a reliable substitute.
-6. **Stream the world.** Load city areas and interiors as needed rather than keeping the entire world active.
-7. **Keep systems modular.** Traversal, interaction, combat, AI, missions, audio, and world streaming should have clear boundaries.
+- **Player:** VR rig, hands, movement, and player settings.
+- **Interaction:** Picking things up, buttons, objects, and interaction feedback.
+- **Traversal:** Climbing, grappling-style movement, and gliding.
+- **Gadgets:** Equipment, gadget selection, and individual tools.
+- **Combat:** Combat interactions and enemy responses.
+- **Investigation:** Scanning, evidence, and objectives.
+- **AI:** Enemy behavior, awareness, and navigation.
+- **World:** City districts, loading, weather, and ambient activity.
+- **Vehicles:** Getting into, interacting with, and driving vehicles.
+- **Missions:** Objectives, progression, and save data.
+- **Platform:** Headset input, hardware differences, and graphics settings.
 
-## Suggested high-level modules
+These are just the main areas. The actual structure can change once development starts and we know what works.
 
-- Player: rig, body representation, locomotion, settings.
-- Interaction: hands, objects, interfaces, interaction feedback.
-- Traversal: climbing, grappling-inspired movement, gliding.
-- Gadgets: equipment inventory and individual tools.
-- Combat: encounters, defensive interactions, enemy responses.
-- Investigation: scanning, evidence, objectives.
-- AI: perception, navigation, behavior.
-- World: districts, streaming, weather, ambient activity.
-- Vehicles: vehicle interaction and driving.
-- Missions: objectives, progression, save state.
-- Platform: XR input, platform capabilities, quality profiles.
+## A few technical rules
 
-## Performance approach
+1. **Don't make two separate games.** Standalone and PCVR should share the same main gameplay systems wherever possible.
+2. **Keep input flexible.** Don't make every system depend on one specific controller.
+3. **Give players movement options.** Smooth turning, snap turning, different locomotion options, and seated/standing support should be considered.
+4. **Keep things configurable.** Gadgets, missions, interactions, and gameplay values shouldn't need code changes for every little adjustment.
+5. **Test on actual headsets.** Running well in the editor doesn't mean it'll run well on a headset.
+6. **Load the city in sections.** We can't keep an entire open world running at once, especially on standalone.
+7. **Keep systems separate.** It should be possible to work on traversal without breaking the mission system, for example.
 
-Do not set hard frame-rate promises until the minimum standalone and PCVR hardware are selected and profiled. Establish per-platform budgets for:
+## Performance
 
-- Frame time and dropped frames.
-- CPU and GPU utilization.
-- Memory use.
+We need to pick the minimum hardware before setting actual performance targets. Once that's decided, we'll track:
+
+- Frame timing and dropped frames.
+- CPU and GPU usage.
+- Memory usage.
 - Draw calls and visible geometry.
 - Physics and active AI.
-- Loading time and streaming stalls.
+- Loading times and streaming problems.
 
 ## First prototype
 
-The first playable prototype should be a small test environment, not an open-world city. It should validate headset startup, controller input, locomotion, object interaction, comfort settings, and performance on both target platform classes.
+The first playable build should be a small test area, not Gotham. It needs to prove that the headset starts correctly, controllers work, movement feels good, objects can be interacted with, comfort settings work, and performance is acceptable on both target platforms.
